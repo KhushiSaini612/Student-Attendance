@@ -11,15 +11,16 @@ import { useEffect } from 'react';
 import { getAllSclasses } from '../../redux/sclassRelated/sclassHandle';
 import { getAllStudents } from '../../redux/studentRelated/studentHandle';
 import { getAllTeachers } from '../../redux/teacherRelated/teacherHandle';
+import { useNavigate } from 'react-router-dom'; // ← import
 
 const AdminHomePage = () => {
     const dispatch = useDispatch();
+    const navigate = useNavigate(); // ← useNavigate hook
+
     const { studentsList } = useSelector((state) => state.student);
     const { sclassesList } = useSelector((state) => state.sclass);
     const { teachersList } = useSelector((state) => state.teacher);
-
     const { currentUser } = useSelector(state => state.user)
-
     const adminID = currentUser._id
 
     useEffect(() => {
@@ -32,57 +33,57 @@ const AdminHomePage = () => {
     const numberOfClasses = sclassesList && sclassesList.length;
     const numberOfTeachers = teachersList && teachersList.length;
 
+    // ← Navigation functions
+    const handleStudentsClick = () => navigate('/Admin/students');
+    const handleTeachersClick = () => navigate('/Admin/teachers');
+    const handleClassesClick = () => navigate('/Admin/classes');
+
     return (
-        <>
-            <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
-                <Grid container spacing={3}>
-                    <Grid item xs={12} md={3} lg={3}>
-                        <StyledPaper>
-                            <img src={Students} alt="Students" />
-                            <Title>
-                                Total Students
-                            </Title>
-                            <Data start={0} end={numberOfStudents} duration={2.5} />
-                        </StyledPaper>
-                    </Grid>
-                    <Grid item xs={12} md={3} lg={3}>
-                        <StyledPaper>
-                            <img src={Classes} alt="Classes" />
-                            <Title>
-                                Total Classes
-                            </Title>
-                            <Data start={0} end={numberOfClasses} duration={5} />
-                        </StyledPaper>
-                    </Grid>
-                    <Grid item xs={12} md={3} lg={3}>
-                        <StyledPaper>
-                            <img src={Teachers} alt="Teachers" />
-                            <Title>
-                                Total Teachers
-                            </Title>
-                            <Data start={0} end={numberOfTeachers} duration={2.5} />
-                        </StyledPaper>
-                    </Grid>
-                    <Grid item xs={12} md={3} lg={3}>
-                        <StyledPaper>
-                            <img src={Fees} alt="Fees" />
-                            <Title>
-                                Fees Collection
-                            </Title>
-                            <Data start={0} end={23000} duration={2.5} prefix="$" />                        </StyledPaper>
-                    </Grid>
-                    <Grid item xs={12} md={12} lg={12}>
-                        <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
-                            <SeeNotice />
-                        </Paper>
-                    </Grid>
+        <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
+            <Grid container spacing={3}>
+                <Grid item xs={12} md={3} lg={3}>
+                    <StyledPaper onClick={handleStudentsClick} sx={{ cursor: 'pointer' }}>
+                        <img src={Students} alt="Students" />
+                        <Title>Total Students</Title>
+                        <Data start={0} end={numberOfStudents} duration={2.5} />
+                    </StyledPaper>
                 </Grid>
-            </Container>
-        </>
+
+                <Grid item xs={12} md={3} lg={3}>
+                    <StyledPaper onClick={handleClassesClick} sx={{ cursor: 'pointer' }}>
+                        <img src={Classes} alt="Classes" />
+                        <Title>Total Classes</Title>
+                        <Data start={0} end={numberOfClasses} duration={5} />
+                    </StyledPaper>
+                </Grid>
+
+                <Grid item xs={12} md={3} lg={3}>
+                    <StyledPaper onClick={handleTeachersClick} sx={{ cursor: 'pointer' }}>
+                        <img src={Teachers} alt="Teachers" />
+                        <Title>Total Teachers</Title>
+                        <Data start={0} end={numberOfTeachers} duration={2.5} />
+                    </StyledPaper>
+                </Grid>
+
+                {/* <Grid item xs={12} md={3} lg={3}>
+                    <StyledPaper>
+                        <img src={Fees} alt="Fees" />
+                        <Title>Fees Collection</Title>
+                        <Data start={0} end={23000} duration={2.5} prefix="$" />
+                    </StyledPaper>
+                </Grid> */}
+
+                <Grid item xs={12} md={12} lg={12}>
+                    <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
+                        <SeeNotice />
+                    </Paper>
+                </Grid>
+            </Grid>
+        </Container>
     );
 };
 
-
+// Styled Components
 const StyledPaper = styled(Paper)`
   padding: 16px;
   display: flex;
@@ -91,6 +92,11 @@ const StyledPaper = styled(Paper)`
   justify-content: space-between;
   align-items: center;
   text-align: center;
+  transition: 0.3s;
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 6px 12px rgba(0,0,0,0.2);
+  }
 `;
 
 const Title = styled.p`
@@ -102,4 +108,4 @@ const Data = styled(CountUp)`
   color: green;
 `;
 
-export default AdminHomePage
+export default AdminHomePage;

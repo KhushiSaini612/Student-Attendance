@@ -10,15 +10,16 @@ import CountUp from 'react-countup';
 import Subject from "../../assets/subjects.svg";
 import Assignment from "../../assets/assignment.svg";
 import { getSubjectList } from '../../redux/sclassRelated/sclassHandle';
+import { useNavigate } from 'react-router-dom';
 
 const StudentHomePage = () => {
     const dispatch = useDispatch();
+    const navigate = useNavigate(); // ← useNavigate hook
 
     const { userDetails, currentUser, loading, response } = useSelector((state) => state.user);
     const { subjectsList } = useSelector((state) => state.sclass);
 
     const [subjectAttendance, setSubjectAttendance] = useState([]);
-
     const classID = currentUser.sclassName._id
 
     useEffect(() => {
@@ -41,67 +42,60 @@ const StudentHomePage = () => {
         { name: 'Present', value: overallAttendancePercentage },
         { name: 'Absent', value: overallAbsentPercentage }
     ];
+
+    // ← Navigation function
+    const handleSubjectsClick = () => {
+        navigate('/Student/subjects');
+    }
+
     return (
-        <>
-            <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
-                <Grid container spacing={3}>
-                    <Grid item xs={12} md={3} lg={3}>
-                        <StyledPaper>
-                            <img src={Subject} alt="Subjects" />
-                            <Title>
-                                Total Subjects
-                            </Title>
-                            <Data start={0} end={numberOfSubjects} duration={2.5} />
-                        </StyledPaper>
-                    </Grid>
-                    <Grid item xs={12} md={3} lg={3}>
-                        <StyledPaper>
-                            <img src={Assignment} alt="Assignments" />
-                            <Title>
-                                Total Assignments
-                            </Title>
-                            <Data start={0} end={15} duration={4} />
-                        </StyledPaper>
-                    </Grid>
-                    <Grid item xs={12} md={4} lg={3}>
-                        <ChartContainer>
-                            {
-                                response ?
-                                    <Typography variant="h6">No Attendance Found</Typography>
-                                    :
-                                    <>
-                                        {loading
-                                            ? (
-                                                <Typography variant="h6">Loading...</Typography>
-                                            )
-                                            :
-                                            <>
-                                                {
-                                                    subjectAttendance && Array.isArray(subjectAttendance) && subjectAttendance.length > 0 ? (
-                                                        <>
-                                                            <CustomPieChart data={chartData} />
-                                                        </>
-                                                    )
-                                                        :
-                                                        <Typography variant="h6">No Attendance Found</Typography>
-                                                }
-                                            </>
-                                        }
-                                    </>
-                            }
-                        </ChartContainer>
-                    </Grid>
-                    <Grid item xs={12}>
-                        <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
-                            <SeeNotice />
-                        </Paper>
-                    </Grid>
+        <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
+            <Grid container spacing={3}>
+                <Grid item xs={12} md={3} lg={3}>
+                    <StyledPaper onClick={handleSubjectsClick} sx={{ cursor: 'pointer' }}>
+                        <img src={Subject} alt="Subjects" />
+                        <Title>Total Subjects</Title>
+                        <Data start={0} end={numberOfSubjects} duration={2.5} />
+                    </StyledPaper>
                 </Grid>
-            </Container>
-        </>
+
+                {/* <Grid item xs={12} md={3} lg={3}>
+                    <StyledPaper>
+                        <img src={Assignment} alt="Assignments" />
+                        <Title>Total Assignments</Title>
+                        <Data start={0} end={15} duration={4} />
+                    </StyledPaper>
+                </Grid> */}
+
+                <Grid item xs={12} md={4} lg={3}>
+                    <ChartContainer>
+                        {response ? (
+                            <Typography variant="h6">No Attendance Found</Typography>
+                        ) : (
+                            loading ? (
+                                <Typography variant="h6">Loading...</Typography>
+                            ) : (
+                                subjectAttendance && subjectAttendance.length > 0 ? (
+                                    <CustomPieChart data={chartData} />
+                                ) : (
+                                    <Typography variant="h6">No Attendance Found</Typography>
+                                )
+                            )
+                        )}
+                    </ChartContainer>
+                </Grid>
+
+                <Grid item xs={12}>
+                    <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
+                        <SeeNotice />
+                    </Paper>
+                </Grid>
+            </Grid>
+        </Container>
     )
 }
 
+// Styled Components
 const ChartContainer = styled.div`
   padding: 2px;
   display: flex;
@@ -120,6 +114,11 @@ const StyledPaper = styled(Paper)`
   justify-content: space-between;
   align-items: center;
   text-align: center;
+  transition: 0.3s;
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 6px 12px rgba(0,0,0,0.2);
+  }
 `;
 
 const Title = styled.p`
@@ -131,6 +130,4 @@ const Data = styled(CountUp)`
   color: green;
 `;
 
-
-
-export default StudentHomePage
+export default StudentHomePage;
