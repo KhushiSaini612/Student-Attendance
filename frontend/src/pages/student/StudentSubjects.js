@@ -79,28 +79,61 @@ const StudentSubjects = () => {
     };
 
     const renderClassDetailsSection = () => {
-        return (
-            <Container>
-                <Typography variant="h4" align="center" gutterBottom>
-                    Class Details
-                </Typography>
-                <Typography variant="h5" gutterBottom>
-                    You are currently in Class {sclassDetails && sclassDetails.sclassName}
-                </Typography>
-                <Typography variant="h6" gutterBottom>
-                    And these are the subjects:
-                </Typography>
-                {subjectsList &&
-                    subjectsList.map((subject, index) => (
-                        <div key={index}>
-                            <Typography variant="subtitle1">
-                                {subject.subName} ({subject.subCode})
-                            </Typography>
-                        </div>
-                    ))}
-            </Container>
-        );
-    };
+    return (
+        <Container sx={{ mt: 4 }}>
+            {/* Top Heading */}
+            <Typography 
+                variant="h5" 
+                align="center" 
+                gutterBottom 
+                sx={{ fontWeight: 'bold' }}
+            >
+                You are currently in Class {sclassDetails?.sclassName || ""}
+            </Typography>
+
+            {/* Subjects Table */}
+            <Table sx={{ mt: 3, border: "1px solid #ddd" }}>
+                <TableHead>
+                    <StyledTableRow>
+                        <StyledTableCell align="center" sx={{ fontWeight: 'bold' }}>
+                            Subject Code
+                        </StyledTableCell>
+                        <StyledTableCell align="center" sx={{ fontWeight: 'bold' }}>
+                            Subject Name
+                        </StyledTableCell>
+                        <StyledTableCell align="center" sx={{ fontWeight: 'bold' }}>
+                            Subject Teacher
+                        </StyledTableCell>
+                    </StyledTableRow>
+                </TableHead>
+                <TableBody>
+                    {subjectsList && subjectsList.length > 0 ? (
+                        subjectsList.map((subject, index) => (
+                            <StyledTableRow key={index}>
+                                <StyledTableCell align="center">
+                                    {subject.subCode || ""}
+                                </StyledTableCell>
+                                <StyledTableCell align="center">
+                                    {subject.subName || ""}
+                                </StyledTableCell>
+                                <StyledTableCell align="center">
+                                    {subject.subTeacher?.name || ""} 
+                                </StyledTableCell>
+                            </StyledTableRow>
+                        ))
+                    ) : (
+                        <StyledTableRow>
+                            <StyledTableCell align="center" colSpan={3}>
+                                No subjects available
+                            </StyledTableCell>
+                        </StyledTableRow>
+                    )}
+                </TableBody>
+            </Table>
+        </Container>
+    );
+};
+
 
     return (
         <>

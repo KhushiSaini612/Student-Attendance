@@ -7,7 +7,7 @@
 // import { Button, Collapse } from '@mui/material';
 
 import { useSelector } from 'react-redux';
-
+import '../admincss/AdminProfile.css'
 const AdminProfile = () => {
     // const [showTab, setShowTab] = useState(false);
     // const buttonText = showTab ? 'Cancel' : 'Edit profile';
@@ -45,53 +45,51 @@ const AdminProfile = () => {
     // }
 
     return (
-        <div>
-            Name: {currentUser.name}
-            <br />
-            Email: {currentUser.email}
-            <br />
-            School: {currentUser.schoolName}
-            <br />
-            {/* <Button variant="contained" color="error" onClick={deleteHandler}>Delete</Button> */}
-            {/* <Button variant="contained" sx={styles.showButton}
-                onClick={() => setShowTab(!showTab)}>
-                {showTab ? <KeyboardArrowUp /> : <KeyboardArrowDown />}{buttonText}
-            </Button>
-            <Collapse in={showTab} timeout="auto" unmountOnExit>
-                <div className="register">
-                    <form className="registerForm" onSubmit={submitHandler}>
-                        <span className="registerTitle">Edit Details</span>
-                        <label>Name</label>
-                        <input className="registerInput" type="text" placeholder="Enter your name..."
-                            value={name}
-                            onChange={(event) => setName(event.target.value)}
-                            autoComplete="name" required />
-
-                        <label>School</label>
-                        <input className="registerInput" type="text" placeholder="Enter your school name..."
-                            value={schoolName}
-                            onChange={(event) => setSchoolName(event.target.value)}
-                            autoComplete="name" required />
-
-                        <label>Email</label>
-                        <input className="registerInput" type="email" placeholder="Enter your email..."
-                            value={email}
-                            onChange={(event) => setEmail(event.target.value)}
-                            autoComplete="email" required />
-
-                        <label>Password</label>
-                        <input className="registerInput" type="password" placeholder="Enter your password..."
-                            value={password}
-                            onChange={(event) => setPassword(event.target.value)}
-                            autoComplete="new-password" />
-
-                        <button className="registerButton" type="submit" >Update</button>
-                    </form>
-                </div>
-            </Collapse> */}
+  <div className="admin-page">
+    <div className="admin-card">
+      <div className="profile-wrap">
+        <div className="profile-pic" aria-hidden="true">
+          {/* Default user icon (SVG) */}
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="12" cy="8.5" r="3.2" fill="#e6e9ff"/>
+            <path d="M4 20c0-3.2 3.6-5.6 8-5.6s8 2.4 8 5.6" fill="#eef0ff"/>
+          </svg>
         </div>
-    )
+      </div>
+
+      <div className="admin-head">
+        <div className="admin-name">{currentUser?.name || "Admin User"}</div>
+        <div className="admin-role">Administrator</div>
+      </div>
+
+      <div className="admin-info">
+        <div className="info-row">
+          <div className="label">Email</div>
+          <div className="value">{currentUser?.email || "—"}</div>
+        </div>
+
+        <div className="info-row">
+          <div className="label">School</div>
+          <div className="value">{currentUser?.schoolName || "—"}</div>
+        </div>
+
+        {/* <div className="info-row">
+          <div className="label">User ID</div>
+          <div className="value">{currentUser?._id ? currentUser._id.slice(0,8) + "…" : "—"}</div>
+        </div> */}
+
+
+        {/* If you re-enable actions/buttons later */}
+        {/* <div className="admin-actions">
+          <button className="btn btn-primary">Edit Profile</button>
+          <button className="btn btn-danger">Delete</button>
+        </div> */}
+      </div>
+    </div>
+  </div>
+)
 }
+
 
 export default AdminProfile
 

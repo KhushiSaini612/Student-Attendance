@@ -1,73 +1,40 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { authLogout } from '../redux/userRelated/userSlice';
-import styled from 'styled-components';
+import Swal from 'sweetalert2';
+import withReactContent from 'sweetalert2-react-content';
 
 const Logout = () => {
-    const currentUser = useSelector(state => state.user.currentUser);
+  const currentUser = useSelector(state => state.user.currentUser);
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const MySwal = withReactContent(Swal);
 
-    const navigate = useNavigate();
-    const dispatch = useDispatch();
-
-    const handleLogout = () => {
+  useEffect(() => {
+    // page open hote hi swal modal show karo
+    MySwal.fire({
+      title: `${currentUser?.name}, are you sure?`,
+      text: "You will be logged out of your account.",
+      // icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Log Out',
+      cancelButtonText: 'Cancel',
+      confirmButtonColor: '#e63946',  // red button
+      cancelButtonColor: '#6c5ce7',   // purple button
+      reverseButtons: true,
+    }).then((result) => {
+      if (result.isConfirmed) {
         dispatch(authLogout());
         navigate('/');
-    };
+      } else if (result.dismiss === Swal.DismissReason.cancel) {
+        navigate(-1); // cancel -> go back
+      }
+    });
+  }, [MySwal, currentUser, dispatch, navigate]);
 
-    const handleCancel = () => {
-        navigate(-1);
-    };
-
-    return (
-        <LogoutContainer>
-            <h1>{currentUser.name}</h1>
-            <LogoutMessage>Are you sure you want to log out?</LogoutMessage>
-            <LogoutButtonLogout onClick={handleLogout}>Log Out</LogoutButtonLogout>
-            <LogoutButtonCancel onClick={handleCancel}>Cancel</LogoutButtonCancel>
-        </LogoutContainer>
-    );
+  // return null kyunki swal hi sab handle kar raha hai
+  return null;
 };
 
 export default Logout;
-
-const LogoutContainer = styled.div`
-  border: 1px solid #ccc;
-  border-radius: 10px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
-  background-color: #85769f66;
-  color: black;
-`;
-
-const LogoutMessage = styled.p`
-  margin-bottom: 20px;
-  font-size: 16px;
-  text-align: center;
-`;
-
-const LogoutButton = styled.button`
-  padding: 10px 20px;
-  margin-top: 10px;
-  border-radius: 5px;
-  font-size: 16px;
-  color: #fff;
-  cursor: pointer;
-
-  &:hover {
-    color: #fff;
-    background-color: #333;
-  }
-`;
-
-const LogoutButtonLogout = styled(LogoutButton)`
-  background-color: #ea0606;
-`;
-
-const LogoutButtonCancel = styled(LogoutButton)`
-  background-color: rgb(99, 60, 99);
-`;

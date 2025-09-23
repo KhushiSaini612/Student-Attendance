@@ -22,7 +22,9 @@
     "react-zxing": "^2.1.0",
     "recharts": "^2.6.2",
     "redux": "^4.2.1",
-    "styled-components": "^5.3.10"
+    "styled-components": "^5.3.10",
+    "sweetalert2": "^11.23.0",
+    "sweetalert2-react-content": "^5.1.0"
   },
   "scripts": {
     "start": "react-scripts start",
